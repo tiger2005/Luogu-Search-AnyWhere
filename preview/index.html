@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luogu Search AnyWhere · 交互预览</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; height: 100dvh; display: flex; flex-direction: column;
+    font: 14px/20px "IBM Plex Sans", "IBM Plex Sans SC", "Microsoft YaHei", sans-serif;
+    color: #161616; background: #e0e0e0;
+  }
+  header, .brand, .tools, label, .devices, .devices button {
+    display: flex; align-items: center;
+  }
+  header { flex: none; justify-content: space-between; padding: 0 24px; height: 64px; background: #fff; }
+  .brand { gap: 12px; font-size: 16px; }
+  .brand svg { background: #0f62fe; padding: 7px; color: #fff; }
+  .brand span { font-size: 12px; color: #525252; border-left: 1px solid #c6c6c6; padding-left: 12px; }
+  .tools { gap: 24px; }
+  label { color: #525252; font-size: 12px; gap: 12px; }
+  select, button { font: inherit; font-size: 14px; cursor: pointer; color: #161616; background: #f4f4f4; }
+  select { height: 36px; width: 156px; padding: 0 12px; border: none; border-bottom: 1px solid #8d8d8d; }
+  button { width: 44px; height: 36px; justify-content: center; border: none; }
+  button:hover { background: #e8e8e8; }
+  button[aria-pressed=true] { color: #fff; background: #393939; }
+  :focus-visible { outline: 2px solid #0f62fe; outline-offset: 2px; }
+  main { min-height: 0; flex: 1; display: grid; place-items: center; grid-template: minmax(0,1fr) / 100%; }
+  iframe { width: 100%; height: 100%; border: none; }
+  [data-mobile] main { padding-block: 16px; }
+  [data-mobile] iframe { width: min(390px, 100%); max-height: 844px; box-shadow: 0 4px 20px #0002; }
+  #theme { display: flex; align-items: center; }
+  #theme .sun, [data-dark] #theme .moon { display: none; }
+  [data-dark] #theme .sun { display: inline; }
+  [data-dark] { background: #161616; color: #f4f4f4; color-scheme: dark; }
+  [data-dark] header { background: #262626; }
+  [data-dark] .brand span, [data-dark] label { color: #c6c6c6; }
+  [data-dark] select, [data-dark] button { color: #f4f4f4; background: #393939; }
+  [data-dark] button:hover { background: #525252; }
+  [data-dark] .devices [aria-pressed=true] { background: #f4f4f4; color: #161616; }
+  [data-dark] :focus-visible { outline-color: #fff; }
+  @media (max-width: 830px) {
+    header { padding: 0 12px; height: 56px; }
+    .devices, .brand span, label span { display: none; }
+    .tools { gap: 8px; }
+    .brand { font-size: 14px; gap: 8px; }
+    .brand svg { width: 24px; height: 24px; padding: 4px; }
+    select { width: 116px; padding-left: 8px; }
+    [data-mobile] main { padding: 0; }
+  }
+  @media (max-width: 460px) { .brand strong { display: none; } }
+</style>
+</head>
+<body>
+<!-- Carbon icons, Copyright 2015 IBM Corp., Apache-2.0. SVG wrappers adapted for the preview.
+     See ../licenses/carbon-icons-LICENSE.txt -->
+<header>
+  <div class="brand">
+    <svg width="32" height="32" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M15,14.3L10.7,10c1.9-2.3,1.6-5.8-0.7-7.7S4.2,0.7,2.3,3S0.7,8.8,3,10.7c2,1.7,5,1.7,7,0l4.3,4.3L15,14.3z M2,6.5	C2,4,4,2,6.5,2S11,4,11,6.5S9,11,6.5,11S2,9,2,6.5z"/></svg>
+    <strong>Luogu Search AnyWhere</strong><span>交互预览 · 模拟数据</span>
+  </div>
+  <div class="tools">
+    <label><span>预览状态</span>
+      <select aria-label="预览状态">
+        <option value="results">搜索结果</option>
+        <option value="progress">登录后进度</option>
+        <option value="guest">未登录</option>
+        <option value="problems">题目分类</option>
+        <option value="mixed">长短题号混排</option>
+        <option value="levels">全部难度</option>
+        <option value="people">用户名与认证</option>
+        <option value="idle">初次打开</option>
+        <option value="recent">最近搜索</option>
+        <option value="loading">正在加载</option>
+        <option value="empty">没有结果</option>
+        <option value="error">搜索失败</option>
+        <option value="partial">部分失败</option>
+        <option value="settings">搜索设置</option>
+        <option value="launcher">悬浮入口</option>
+      </select>
+    </label>
+    <button type="button" id="theme" aria-label="深色模式" title="切换深浅色" aria-pressed="false">
+      <svg class="moon" width="18" height="18" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M13.5025,5.4136A15.0755,15.0755,0,0,0,25.096,23.6082a11.1134,11.1134,0,0,1-7.9749,3.3893c-.1385,0-.2782.0051-.4178,0A11.0944,11.0944,0,0,1,13.5025,5.4136M14.98,3a1.0024,1.0024,0,0,0-.1746.0156A13.0959,13.0959,0,0,0,16.63,28.9973c.1641.006.3282,0,.4909,0a13.0724,13.0724,0,0,0,10.702-5.5556,1.0094,1.0094,0,0,0-.7833-1.5644A13.08,13.08,0,0,1,15.8892,4.38,1.0149,1.0149,0,0,0,14.98,3Z"/></svg>
+      <svg class="sun" width="18" height="18" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16,12a4,4,0,1,1-4,4,4.0045,4.0045,0,0,1,4-4m0-2a6,6,0,1,0,6,6,6,6,0,0,0-6-6Z" transform="translate(0 .005)"/><path d="M6.854 5.375H8.854V10.333H6.854z" transform="rotate(-45 7.86 7.856)"/><path d="M2 15.005H7V17.005000000000003H2z"/><path d="M5.375 23.147H10.333V25.147H5.375z" transform="rotate(-45 7.86 24.149)"/><path d="M15 25.005H17V30.005H15z"/><path d="M23.147 21.668H25.147V26.625999999999998H23.147z" transform="rotate(-45 24.152 24.149)"/><path d="M25 15.005H30V17.005000000000003H25z"/><path d="M21.668 6.854H26.625999999999998V8.854H21.668z" transform="rotate(-45 24.152 7.856)"/><path d="M15 2.005H17V7.005H15z"/></svg>
+    </button>
+    <div class="devices" role="group" aria-label="预览宽度">
+      <button type="button" aria-label="桌面" title="桌面" aria-pressed="true">
+        <svg width="18" height="18" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M28,4H4A2,2,0,0,0,2,6V22a2,2,0,0,0,2,2h8v4H8v2H24V28H20V24h8a2,2,0,0,0,2-2V6A2,2,0,0,0,28,4ZM18,28H14V24h4Zm10-6H4V6H28Z"/></svg>
+      </button>
+      <button type="button" aria-label="手机" title="手机" aria-pressed="false">
+        <svg width="18" height="18" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M22,4H10A2.002,2.002,0,0,0,8,6V28a2.0023,2.0023,0,0,0,2,2H22a2.0027,2.0027,0,0,0,2-2V6A2.0023,2.0023,0,0,0,22,4Zm0,2,0,2H10V6ZM10,28V10H22l0,18Z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main><iframe title="插件预览"></iframe></main>
+<script>
+  const frame = document.querySelector('iframe');
+  const select = document.querySelector('select');
+  const buttons = document.querySelectorAll('.devices button');
+  const theme = document.getElementById('theme');
+  const params = new URLSearchParams(location.search);
+  let dark = params.get('theme') === 'dark';
+  function applyTheme() {
+    document.body.toggleAttribute('data-dark', dark);
+    theme.setAttribute('aria-pressed', String(dark));
+    frame.contentWindow.postMessage(dark ? 'dark' : 'light', '*');
+  }
+  theme.onclick = () => { dark = !dark; applyTheme(); };
+  frame.onload = applyTheme;
+  select.value = params.get('scene') || 'results';
+  if (!select.value) select.value = 'results';
+
+  function loadScene() {
+    const base = location.protocol === 'file:' ? './' : '/preview/';
+    frame.src = base + 'demo.html?scene=' + select.value + '&theme=' + (dark ? 'dark' : 'light');
+  }
+  function resize(mobile) {
+    document.body.toggleAttribute('data-mobile', mobile);
+    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(mobile === (i === 1))));
+  }
+  buttons.forEach((button, i) => button.onclick = () => resize(i === 1));
+  select.onchange = loadScene;
+  resize(params.has('mobile'));
+  applyTheme();
+  loadScene();
+
+  if (location.protocol !== 'file:') {
+    new EventSource('/__live').addEventListener('reload', () => location.reload());
+  }
+</script>
+</body>
+</html>

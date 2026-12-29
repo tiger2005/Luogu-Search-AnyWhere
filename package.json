@@ -1,0 +1,15 @@
+{
+  "name": "luogu-search-anywhere",
+  "version": "1.0.2",
+  "private": true,
+  "description": "在洛谷搜索题目、用户和题单，查看提交状态与通过进度。",
+  "repository": "github:tiger2005/Luogu-Search-AnyWhere",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "node preview/server.mjs",
+    "pretest": "node build.mjs",
+    "test": "node test/run.mjs"
+  },
+  "license": "MIT"
+}
