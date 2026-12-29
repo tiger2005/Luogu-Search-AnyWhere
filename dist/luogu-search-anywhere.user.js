@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Luogu Search AnyWhere
 // @namespace    https://greasyfork.org/users/829530
-// @version      1.0.2
+// @version      1.0.3
 // @description  在洛谷搜索题目、用户和题单，查看提交状态与通过进度。
 // @author       tiger2005
 // @homepageURL  https://github.com/tiger2005/Luogu-Search-AnyWhere
@@ -573,11 +573,13 @@ button:disabled { color: var(--lsaw-subtle); cursor: default; }
   height: 48px;
   display: grid;
   place-items: center;
-  color: #fff;
-  background: #0f62fe;
-  box-shadow: 0 2px 6px rgba(0,0,0,.3);
+  color: var(--lsaw-secondary);
+  background: var(--lsaw-layer);
+  border: 1px solid var(--lsaw-border);
+  box-shadow: 0 2px 6px rgba(0,0,0,.12);
 }
-.lsaw-entrance:hover { background: #0050e6; }
+.lsaw-entrance:hover { background: var(--lsaw-hover); color: var(--lsaw-text); }
+.lsaw-entrance:active { background: var(--lsaw-border); }
 .lsaw-entrance:focus-visible { outline-offset: 2px; }
 .lsaw-entrance span {
   display: none;

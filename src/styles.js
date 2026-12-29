@@ -494,11 +494,13 @@ button:disabled { color: var(--lsaw-subtle); cursor: default; }
   height: 48px;
   display: grid;
   place-items: center;
-  color: #fff;
-  background: #0f62fe;
-  box-shadow: 0 2px 6px rgba(0,0,0,.3);
+  color: var(--lsaw-secondary);
+  background: var(--lsaw-layer);
+  border: 1px solid var(--lsaw-border);
+  box-shadow: 0 2px 6px rgba(0,0,0,.12);
 }
-.lsaw-entrance:hover { background: #0050e6; }
+.lsaw-entrance:hover { background: var(--lsaw-hover); color: var(--lsaw-text); }
+.lsaw-entrance:active { background: var(--lsaw-border); }
 .lsaw-entrance:focus-visible { outline-offset: 2px; }
 .lsaw-entrance span {
   display: none;
